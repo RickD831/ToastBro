@@ -1,0 +1,216 @@
+<Window x:Class="ToastBro.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ToastBro Settings"
+        Width="400"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FF1E1E1E">
+
+    <StackPanel Margin="28,24,28,28">
+
+        <!-- Header -->
+        <TextBlock Text="Toasted!"
+                   FontSize="26"
+                   FontWeight="Black"
+                   Foreground="#FFFFB347"
+                   Margin="0,0,0,4"/>
+        <TextBlock Text="Settings"
+                   FontSize="14"
+                   Foreground="#FF888888"
+                   Margin="0,0,0,24"/>
+
+        <!-- Duration -->
+        <TextBlock Text="Popup Duration"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <DockPanel Margin="0,0,0,20">
+            <TextBlock x:Name="DurationLabel"
+                       DockPanel.Dock="Right"
+                       Foreground="#FFFFB347"
+                       FontWeight="Bold"
+                       Width="48"
+                       TextAlignment="Right"
+                       VerticalAlignment="Center"/>
+            <Slider x:Name="DurationSlider"
+                    Minimum="500"
+                    Maximum="5000"
+                    TickFrequency="100"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="DurationSlider_ValueChanged"
+                    Foreground="#FFFFB347"/>
+        </DockPanel>
+
+        <!-- Screen Position -->
+        <TextBlock Text="Screen Position"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <ComboBox x:Name="CornerBox" Margin="0,0,0,20">
+            <ComboBoxItem Content="Bottom Right"/>
+            <ComboBoxItem Content="Bottom Left"/>
+            <ComboBoxItem Content="Top Right"/>
+            <ComboBoxItem Content="Top Left"/>
+        </ComboBox>
+
+        <!-- Popup Size -->
+        <TextBlock Text="Popup Size"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <DockPanel Margin="0,0,0,20">
+            <TextBlock x:Name="SizeLabel"
+                       DockPanel.Dock="Right"
+                       Foreground="#FFFFB347"
+                       FontWeight="Bold"
+                       Width="64"
+                       TextAlignment="Right"
+                       VerticalAlignment="Center"/>
+            <Slider x:Name="SizeSlider"
+                    Minimum="200"
+                    Maximum="700"
+                    TickFrequency="10"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="SizeSlider_ValueChanged"
+                    Foreground="#FFFFB347"/>
+        </DockPanel>
+
+        <!-- Image Margin -->
+        <TextBlock Text="Image Margin"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <DockPanel Margin="0,0,0,20">
+            <TextBlock x:Name="MarginLabel"
+                       DockPanel.Dock="Right"
+                       Foreground="#FFFFB347"
+                       FontWeight="Bold"
+                       Width="40"
+                       TextAlignment="Right"
+                       VerticalAlignment="Center"/>
+            <Slider x:Name="MarginSlider"
+                    Minimum="0"
+                    Maximum="60"
+                    TickFrequency="2"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="MarginSlider_ValueChanged"
+                    Foreground="#FFFFB347"/>
+        </DockPanel>
+
+        <!-- Vertical Offset -->
+        <TextBlock Text="Image Vertical Offset (push down = positive)"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <DockPanel Margin="0,0,0,20">
+            <TextBlock x:Name="VerticalOffsetLabel"
+                       DockPanel.Dock="Right"
+                       Foreground="#FFFFB347"
+                       FontWeight="Bold"
+                       Width="48"
+                       TextAlignment="Right"
+                       VerticalAlignment="Center"/>
+            <Slider x:Name="VerticalOffsetSlider"
+                    Minimum="-300"
+                    Maximum="300"
+                    TickFrequency="5"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="VerticalOffsetSlider_ValueChanged"
+                    Foreground="#FFFFB347"/>
+        </DockPanel>
+
+        <!-- Edge Margin -->
+        <TextBlock Text="Edge Margin (gap from taskbar / screen edge)"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <DockPanel Margin="0,0,0,20">
+            <TextBlock x:Name="EdgeMarginLabel"
+                       DockPanel.Dock="Right"
+                       Foreground="#FFFFB347"
+                       FontWeight="Bold"
+                       Width="40"
+                       TextAlignment="Right"
+                       VerticalAlignment="Center"/>
+            <Slider x:Name="EdgeMarginSlider"
+                    Minimum="0"
+                    Maximum="100"
+                    TickFrequency="1"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="EdgeMarginSlider_ValueChanged"
+                    Foreground="#FFFFB347"/>
+        </DockPanel>
+
+        <!-- Custom Image -->
+        <TextBlock Text="Custom Image (optional)"
+                   Foreground="White"
+                   FontSize="13"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6"/>
+        <DockPanel Margin="0,0,0,8">
+            <Button Content="Browse"
+                    DockPanel.Dock="Right"
+                    Click="BrowseImage_Click"
+                    Padding="12,6"
+                    FontSize="13"
+                    FontWeight="Bold"
+                    Background="#FFFFB347"
+                    Foreground="#FF1E1E1E"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Margin="8,0,0,0"/>
+            <TextBox x:Name="ImagePathBox"
+                     Background="#FF2D2D2D"
+                     Foreground="White"
+                     BorderBrush="#FF444444"
+                     Padding="6,4"
+                     FontSize="12"
+                     VerticalContentAlignment="Center"/>
+        </DockPanel>
+        <TextBlock Text="Leave blank to use random ToastBro*.png from app folder"
+                   Foreground="#FF666666"
+                   FontSize="11"
+                   Margin="0,0,0,20"/>
+
+        <!-- Toggles -->
+        <CheckBox x:Name="ScreenShakeCheck"
+                  Content="Screen shake on popup"
+                  Foreground="White"
+                  FontSize="13"
+                  Margin="0,0,0,12"/>
+
+        <CheckBox x:Name="StartupCheck"
+                  Content="Start with Windows"
+                  Foreground="White"
+                  FontSize="13"
+                  Margin="0,0,0,28"/>
+
+        <!-- Hotkey hint -->
+        <TextBlock Text="Hotkey: Ctrl + Shift + T"
+                   Foreground="#FF666666"
+                   FontSize="12"
+                   Margin="0,0,0,24"/>
+
+        <!-- Save -->
+        <Button x:Name="SaveButton"
+                Content="Save"
+                Click="Save_Click"
+                HorizontalAlignment="Left"
+                Padding="24,10"
+                FontSize="14"
+                FontWeight="Bold"
+                Background="#FFFFB347"
+                Foreground="#FF1E1E1E"
+                BorderThickness="0"
+                Cursor="Hand"/>
+
+    </StackPanel>
+</Window>
